@@ -11,25 +11,47 @@ object Day11 : DayOf2025(11) {
   override fun first(): Any? {
     val connections = lines.associate { line ->
       val (head, tail) = line.split(": ").toPair()
-      head to tail.split(" ")
+      head to tail.split(" ").toSet()
     }
 
-    val queue = ArrayDeque(listOf(listOf("you")))
-    val seen = mutableSetOf<List<String>>()
-    while (queue.isNotEmpty()) {
-      val curr = queue.removeFirst()
-      if (!seen.add(curr)) {
-        continue
-      }
-      if (curr.last() == "out") {
-        continue
-      }
+    return solve(
+      connections = connections,
+      curr = "you",
+      dac = true,
+      fft = true,
+    )
+  }
 
-      queue += connections.getOrDefault(curr.last(), emptyList())
-        .filter { it !in curr }
-        .map { curr + it }
+  override fun second(): Any? {
+    val connections = lines.associate { line ->
+      val (head, tail) = line.split(": ").toPair()
+      head to tail.split(" ").toSet()
     }
-    return seen.count { it.last() == "out" }
+
+    return solve(
+      connections = connections,
+      curr = "svr",
+      dac = false,
+      fft = false,
+    )
+  }
+
+  private val cache = mutableMapOf<Triple<String, Boolean, Boolean>, Long>()
+
+  private fun solve(
+    connections: Map<String, Set<String>>,
+    curr: String,
+    dac: Boolean,
+    fft: Boolean,
+  ): Long {
+    val key = Triple(curr, dac, fft)
+    return when {
+      key in cache -> cache.getValue(key)
+      curr == "out" -> if (dac && fft) 1 else 0
+      else -> connections.getOrDefault(curr, emptySet())
+        .sumOf { solve(connections, it, dac || it == "dac", fft || it == "fft") }
+        .also { cache[key] = it }
+    }
   }
 }
 
