@@ -10,9 +10,8 @@ import io.ktor.client.plugins.cookies.HttpCookies
 import io.ktor.client.request.get
 import io.ktor.http.Cookie
 import io.ktor.http.CookieEncoding
+import kotlinx.io.files.Path
 import net.olegg.aoc.BuildConfig
-import java.nio.file.Files
-import java.nio.file.Paths
 
 /**
  * Network client.
@@ -30,9 +29,9 @@ object Fetcher {
       )
     }
     install(HttpCache) {
-      val cacheFile = Files.createDirectories(Paths.get("build/cache")).toFile()
-      publicStorage(FileStorage(cacheFile))
-      privateStorage(FileStorage(cacheFile))
+      val cachePath = Path("build/cache")
+      publicStorage(FileStorage(cachePath))
+      privateStorage(FileStorage(cachePath))
     }
   }
 
