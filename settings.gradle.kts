@@ -36,4 +36,5 @@ include(
   ":year2023",
   ":year2024",
   ":year2025",
+  ":year2026",
 )
