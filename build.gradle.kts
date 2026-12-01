@@ -17,7 +17,7 @@ plugins {
 
 allprojects {
   group = "net.olegg.aoc"
-  version = "2025.0.0"
+  version = "2026.0.0"
 
   repositories {
     mavenCentral()
