@@ -17,6 +17,17 @@ object Day1 : DayOf2026(1) {
       .takeLast(3)
       .reduce(Long::times)
   }
+
+  override fun second(): Any? {
+    return lines.mapNotNull { it.toLongOrNull() }
+      .groupingBy { it }
+      .eachCount()
+      .toList()
+      .sortedBy { it.second }
+      .map { it.first }
+      .take(3)
+      .reduce(Long::times)
+  }
 }
 
 fun main() = SomeDay.mainify(Day1)
