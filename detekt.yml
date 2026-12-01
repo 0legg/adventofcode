@@ -19,6 +19,8 @@ coroutines:
 performance:
   ForEachOnRange:
     active: false
+  SpreadOperator:
+    active: false
 
 style:
   DestructuringDeclarationWithTooManyEntries:

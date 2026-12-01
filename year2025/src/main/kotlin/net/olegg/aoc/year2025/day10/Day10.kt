@@ -55,7 +55,7 @@ object Day10 : DayOf2025(10) {
             .map { button ->
               BitSet(size).also { next ->
                 next.or(curr)
-                (0..<size).filter { button[it] }.onEach { next.flip(it) }
+                (0..<size).filter { button[it] }.forEach { next.flip(it) }
               }
             }
             .filter { it !in seen }
@@ -108,7 +108,7 @@ object Day10 : DayOf2025(10) {
               .map { it.second }
 
             opt.Assert(
-            ctx.mkEq(
+              ctx.mkEq(
                 ctx.mkInt(wire),
                 ctx.mkAdd(*matchingButtons.toTypedArray())
               )

@@ -53,8 +53,8 @@ allprojects {
   }
 
   dependencies {
-    val implementation by configurations
-    val detektPlugins by configurations
+    val implementation = configurations.getByName("implementation")
+    val detektPlugins = configurations.getByName("detektPlugins")
     implementation(rootProject.libs.kotlinx.coroutines.core)
     detektPlugins(rootProject.libs.detekt.formatting)
   }
