@@ -14,10 +14,33 @@ object Day3 : DayOf2026(3) {
 
     return matrix.mapIndexed { y, line ->
       line.mapIndexed { x, c ->
-        val pos = Vector2D(x, y)
         if (c == '#') {
+          val pos = Vector2D(x, y)
           (1..size).count {
-            matrix[pos + Vector2D(x = it)] == '#' && matrix[pos + Vector2D(y = it)] == '#' && matrix[pos + Vector2D(x = it, y = it)] == '#'
+            matrix[pos + Vector2D(x = it)] == '#' &&
+              matrix[pos + Vector2D(y = it)] == '#' &&
+              matrix[pos + Vector2D(x = it, y = it)] == '#'
+          }
+        } else {
+          0
+        }
+      }.sum()
+    }.sum()
+  }
+
+  override fun second(): Any? {
+    val size = matrix.size
+
+    return matrix.mapIndexed { y, line ->
+      line.mapIndexed { x, c ->
+        if (c == '#') {
+          val pos = Vector2D(x, y)
+          (0..size).sumOf { dy ->
+            (1..size).count { dx ->
+              matrix[pos + Vector2D(x = dx, y = dy)] == '#' &&
+                matrix[pos + Vector2D(x = dx - dy, y = dx + dy)] == '#' &&
+                matrix[pos + Vector2D(x = -dy, y = dx)] == '#'
+            }
           }
         } else {
           0
