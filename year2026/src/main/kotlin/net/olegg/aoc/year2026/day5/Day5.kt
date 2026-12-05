@@ -29,6 +29,28 @@ object Day5 : DayOf2026(5) {
     return seen.sumOf { it.toBigInteger() }
   }
 
+  override fun second(): Any? {
+    val ops = data.split(" ")
+      .map { it.removePrefix("[").removeSuffix("]") }
+      .map { Op.parse(it) }
+
+    val queue = ArrayDeque(listOf("0"))
+    val seen = mutableSetOf<String>()
+
+    while (queue.isNotEmpty()) {
+      val curr = queue.removeFirst()
+      if (!seen.add(curr)) {
+        continue
+      }
+
+      queue += ops.map { it.apply(curr) }
+        .filter { it.length <= 4 }
+        .filter { it !in seen }
+    }
+
+    return seen.sumOf { it.toBigInteger() }
+  }
+
   sealed interface Op {
     fun apply(buffer: String): String
 
